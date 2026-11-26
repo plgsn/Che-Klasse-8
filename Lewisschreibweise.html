@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lewis-Schreibweise üben</title>
+<style>
+:root{--paper:#f4f8fb;--grid:#d3e3f0;--ink:#1b2f6b;--text:#26354f;--mark:#ffd84d;--ok:#176b48;--okbg:#dcf3e7;--hint:#e4ecff;--line:#b4c9de}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:19px/1.5 ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif;color:var(--text);background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/26px 26px,var(--paper);min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 16px 96px}
+h1{margin:0;font-size:30px;color:var(--ink);font-weight:800}
+h2{margin:0 0 8px;font-size:24px;color:var(--ink)}
+h3{margin:16px 0 8px}
+p{margin:0 0 10px}
+.lead{margin:2px 0 12px;font-size:16px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:18px}
+.b{min-height:52px;padding:0 18px;font:inherit;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.b:disabled{opacity:.4;cursor:default}
+.b.on,.b.pri{background:var(--ink);color:#fff}
+.b:focus-visible{outline:3px solid var(--mark);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.stage{display:grid;gap:18px}
+@media(min-width:700px){.stage{grid-template-columns:1fr 1fr;align-items:start}}
+.atom{display:block;margin:0 auto;width:min(100%,340px,50vh)}
+.zone{cursor:pointer}
+.glow{fill:var(--mark);animation:pl 1.4s ease-in-out infinite}
+@keyframes pl{50%{opacity:.4}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .3s}
+@keyframes pp{from{transform:scale(.3)}}
+@media(prefers-reduced-motion:reduce){.glow,.pop{animation:none}}
+.count{text-align:center;font-weight:700;color:var(--ink)}
+.msg{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--hint);color:var(--ink)}
+.msg:empty{display:none}
+.msg.ok{background:var(--okbg);color:var(--ok)}
+.sub{font-size:16px;margin-bottom:8px}
+.big{font-size:64px;font-weight:800;color:var(--ink);text-align:center}
+.rg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(min-width:700px){.rg{grid-template-columns:repeat(8,1fr)}}
+.rt{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;text-align:center;margin:10px 0}
+.rt div{border:2px solid var(--line);border-radius:10px;padding:4px 0}
+.rt b{display:block;font-size:22px;color:var(--ink)}
+.tip{background:var(--hint);padding:10px 14px;border-radius:12px}
+.pse{display:grid;grid-template-columns:30px repeat(8,minmax(0,1fr));gap:6px;align-items:center;text-align:center}
+.pse .e{min-height:48px;padding:0}
+.e.sel,.c.sel{background:var(--ink);color:#fff}
+.pse .c{min-height:48px;display:grid;place-items:center;border:2px solid var(--line);border-radius:12px;font-weight:700;color:var(--ink);background:#fff}
+.kc{border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px}
+.kc b{display:block;color:var(--ink)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ph,.pp{color:var(--ink)}
+#tb{position:fixed;right:16px;bottom:16px;min-height:56px;z-index:6;box-shadow:0 2px 0 var(--ink)}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:70vh;overflow:auto;background:#fff;border-top:3px solid var(--ink);padding:16px 18px 90px;z-index:5}
+#sheet[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Lewis-Schreibweise</h1>
+<p class="lead">Übungsseite für Chemie in Klasse 9. Es werden keine Daten gespeichert.</p>
+<div class="nav" id="nav"></div>
+<main id="main"></main>
+</div>
+<button class="b pri" id="tb" aria-expanded="false">Tipps</button>
+<aside id="sheet" hidden>
+<h2>Tipps</h2>
+<div class="kc"><b>Valenzelektronen ermitteln</b>1. Suche das Element im Periodensystem. 2. Lies über der Spalte die römische Zahl der Hauptgruppe ab. 3. Diese Zahl ist die Zahl der Valenzelektronen.</div>
+<div class="kc"><b>Periodensystem lesen</b>Die Spalten sind die Hauptgruppen (I bis VIII), die Zeilen sind die Perioden (1 bis 4).</div>
+<div class="kc"><b>Valenzelektronen</b>Das sind die Elektronen auf der äußersten Schale. Nur sie nehmen an chemischen Reaktionen teil, darum zeichnen wir nur sie.</div>
+<div class="kc"><b>Reihenfolge</b>Du darfst in einem beliebigen Feld beginnen. Dann gehst du im oder gegen den Uhrzeigersinn von Feld zu Feld, ohne eines zu überspringen. Zuerst kommen vier einzelne Punkte.</div>
+<div class="kc"><b>Ab dem 5. Elektron</b>Du kommst wieder bei deinem Startfeld an. Aus dem Punkt wird ein Strich (zwei Elektronen). Dann geht es in derselben Richtung weiter.</div>
+<div class="kc"><b>Helium</b>Nur 2 Elektronen, die Schale ist voll (Edelgasregel). Beide stehen zusammen als Strich in einem Feld.</div>
+<div class="kc"><b>Römische Zahlen</b>I, II, III: Striche zählen. V ist 5. Ein I vor dem V heißt minus 1 (IV = 4), ein I danach heißt plus 1 (VI = 6, VII = 7, VIII = 8).<div class="rt" id="rt2"></div></div>
+</aside>
+<script>
+const EL=[['H','Wasserstoff',1,1],['He','Helium',8,1],
+['Li','Lithium',1,2],['Be','Beryllium',2,2],['B','Bor',3,2],['C','Kohlenstoff',4,2],['N','Stickstoff',5,2],['O','Sauerstoff',6,2],['F','Fluor',7,2],['Ne','Neon',8,2],
+['Na','Natrium',1,3],['Mg','Magnesium',2,3],['Al','Aluminium',3,3],['Si','Silicium',4,3],['P','Phosphor',5,3],['S','Schwefel',6,3],['Cl','Chlor',7,3],['Ar','Argon',8,3],
+['K','Kalium',1,4],['Ca','Calcium',2,4],['Ga','Gallium',3,4],['Ge','Germanium',4,4],['As','Arsen',5,4],['Se','Selen',6,4],['Br','Brom',7,4],['Kr','Krypton',8,4]];
+const RO=['I','II','III','IV','V','VI','VII','VIII'],SIDE=['oben','rechts','unten','links'];
+const $=s=>document.querySelector(s),main=$('#main');
+const E=s=>EL.find(x=>x[0]==s);
+const seq=e=>e[0]=='He'?[0,0]:[0,1,2,3,0,1,2,3].slice(0,e[2]);
+const POS=[[130,41],[219,118],[130,195],[41,118]],ZR=[[95,6,70,70],[184,83,70,70],[95,160,70,70],[6,83,70,70]];
+const ST=['Römische Zahlen','Warum Lewis?','Die Regel','Beispiel','Üben'];
+let done=[0,0,0,0,0],view=0;
+const tbl=()=>RO.map((r,j)=>`<div><b>${r}</b>${j+1}</div>`).join('');
+const nb=v=>`<div class="row"><button class="b pri" data-go="${v+1}">Weiter: ${ST[v+1]}</button></div>`;
+const say=(el,t,x)=>{el.className='msg'+(t?' '+t:'');el.textContent=x};
+$('#rt2').innerHTML=tbl();
+
+function svg(sym,c,o={}){
+ let s=`<svg class="atom" viewBox="0 0 260 236" role="img" aria-label="Atomfeld ${sym}">`;
+ if(o.arrow)[[41,41,-45],[219,41,45],[219,195,135],[41,195,225]].forEach(([x,y,a])=>s+=`<path d="M-11-11L11 0-11 11z" fill="#9db6d3" transform="translate(${x} ${y}) rotate(${a})"/>`);
+ ZR.forEach(([x,y,w,h],z)=>s+=`<rect${o.glow===z?' class="glow"':''} x="${x}" y="${y}" width="${w}" height="${h}" rx="10" ${o.glow===z?'':'fill="#f3f8fc" '}stroke="#b4c9de" stroke-width="2" stroke-dasharray="6 5"/>`);
+ s+=`<text x="130" y="138" text-anchor="middle" font-size="64" font-weight="800" fill="#1b2f6b">${sym}</text>`;
+ c.forEach((n,z)=>{const[x,y]=POS[z],k=o.pop===z?' pop':'';
+  if(n==1)s+=`<circle class="el${k}" cx="${x}" cy="${y}" r="9" fill="#1b2f6b"/>`;
+  if(n==2){const h=z%2==0;s+=`<line class="el${k}" x1="${h?x-24:x}" y1="${h?y:y-24}" x2="${h?x+24:x}" y2="${h?y:y+24}" stroke="#1b2f6b" stroke-width="7" stroke-linecap="round"/>`}});
+ if(o.click)ZR.forEach(([x,y,w,h],z)=>s+=`<rect class="zone" data-z="${z}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/>`);
+ return s+'</svg>'}
+
+function field(box,e,o,fin){
+ const fx=o.fixed,sq=seq(e),n=sq.length,he=e[0]=='He';let c=[0,0,0,0],k=0,m=['',''],s=null,d=0;
+ const nxt=()=>fx?[sq[k]]:k==0?[0,1,2,3]:he?[s]:k==1?[(s+1)%4,(s+3)%4]:[(s+k*d)%4];
+ const draw=p=>{box.innerHTML=`<div class="count">${k<n?`Elektron ${k+1} von ${n}`:`Alle ${n} Elektronen gesetzt`}</div>${svg(e[0],c,{arrow:o.arrow,glow:o.glow&&k<n?sq[k]:null,click:k<n,pop:p})}<div class="msg${m[0]?' '+m[0]:''}">${m[1]}</div><div class="row"><button class="b" data-r>Neu beginnen</button></div>`};
+ box.onclick=ev=>{
+  if(ev.target.closest('[data-r]')){c=[0,0,0,0];k=0;m=['',''];s=null;d=0;draw();return}
+  const zEl=ev.target.closest('[data-z]');if(!zEl||k>=n)return;
+  const z=+zEl.dataset.z,a=nxt(),t=a[0];
+  if(a.includes(z)){if(k==0)s=z;if(k==1&&!fx)d=z==(s+1)%4?1:3;c[z]++;k++;m=k==n?['ok',`Geschafft: So sieht ${e[1]} aus.`]:['',''];draw(z);if(k==n&&fin)fin()}
+  else{m=['',he&&k==1&&!fx?'Helium hat nur zwei Elektronen. Beide stehen zusammen als Strich im selben Feld.':fx?(k==0?'Beginne oben.':k==4?'Jetzt ist oben dran: Dort wird aus dem Punkt ein Strich.':`Nach ${SIDE[sq[k-1]]} kommt ${SIDE[t]}, nicht ${SIDE[z]}.`):k==1?(z==s?'Noch kein Strich: Gehe zuerst zu einem Nachbarfeld.':'Nicht springen: Gehe zu einem Nachbarfeld, im oder gegen den Uhrzeigersinn.'):k==4?`Jetzt ist ${SIDE[s]} dran: Dort wird aus dem Punkt ein Strich.`:`Nach ${SIDE[(s+(k-1)*d)%4]} kommt ${SIDE[t]}, nicht ${SIDE[z]}. Bleibe bei deiner Richtung.`];draw()}};
+ draw()}
+
+function pse(box,cb,mark){
+ let h='<div class="pse"><i></i>'+RO.map(r=>`<b class="ph">${r}</b>`).join('');
+ for(let p=1;p<=4;p++){h+=`<b class="pp">${p}</b>`;for(let g=1;g<=8;g++){const e=EL.find(x=>x[3]==p&&x[2]==g);h+=e?(cb?`<button class="b e" data-s="${e[0]}">${e[0]}</button>`:`<div class="c${e[0]==mark?' sel':''}">${e[0]}</div>`):'<i></i>'}}
+ box.innerHTML=h+'</div>';
+ if(cb)box.onclick=ev=>{const b=ev.target.closest('[data-s]');if(b)cb(b.dataset.s,b)}}
+
+function task(box,e,o,fin){
+ const v=e[0]=='He'?2:e[2],q=s=>box.querySelector(s);
+ box.innerHTML=`<div class="stage"><div>${o.pse===false?'':'<div class="tp"></div>'}<p><b>Wie viele Valenzelektronen hat ${e[1]}?</b></p><div class="rg tv">${[1,2,3,4,5,6,7,8].map(n=>`<button class="b" data-v="${n}">${n}</button>`).join('')}</div><div class="msg tm"></div></div><div class="tf"></div></div>`;
+ if(o.pse!==false)pse(q('.tp'),null,o.mark?e[0]:null);
+ q('.tv').onclick=ev=>{const b=ev.target.closest('[data-v]');if(!b)return;
+  if(+b.dataset.v==v){say(q('.tm'),'ok',`Richtig: ${v} Valenzelektronen. Jetzt verteilst du sie.`);box.querySelectorAll('[data-v]').forEach(x=>x.disabled=1);field(q('.tf'),e,o,fin)}
+  else say(q('.tm'),'',e[0]=='He'?'Helium ist eine Ausnahme: Es hat weniger Valenzelektronen, als die Gruppe angibt. Schau in die Tipps.':'Die römische Zahl über der Spalte im Periodensystem sagt dir die Zahl der Valenzelektronen. Schau in die Tipps.')}}
+
+function roman(){
+ const q=[0,1,2,3,4,5,6,7].sort(()=>Math.random()-.5).slice(0,6);let i=0;
+ main.innerHTML=`<section class="card"><h2>Römische Zahlen</h2><p>Die Hauptgruppen im Periodensystem heißen I bis VIII. Die Zahl sagt dir, wie viele Valenzelektronen die Atome haben.</p><div class="rt">${tbl()}</div><p class="tip">I, II, III: Striche zählen. V ist 5. Ein I vor dem V heißt minus 1 (IV = 4), ein I danach heißt plus 1 (VI = 6, VII = 7, VIII = 8).</p><h3>Welche Zahl ist das?</h3><div id="q"></div></section>`;
+ const Q=$('#q');
+ const ask=()=>{
+  if(i>=6){done[0]=1;nav();Q.innerHTML='<div class="msg ok">Geschafft! Du kennst die römischen Zahlen von I bis VIII.</div>'+nb(0);return}
+  Q.innerHTML=`<div class="sub">Aufgabe ${i+1} von 6</div><div class="big">${RO[q[i]]}</div><div class="rg">${RO.map((r,j)=>`<button class="b" data-n="${j}">${j+1}</button>`).join('')}</div><div class="msg"></div>`;
+  Q.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(+b.dataset.n==q[i]){i++;ask()}else say(Q.querySelector('.msg'),'','Schau noch einmal in die Tabelle.')})};
+ ask()}
+
+const CF={N:[2,5],O:[2,6],Cl:[2,8,7]};
+function shells(sym,cf,fade){
+ const R=[34,62,90];let s=`<svg class="atom" viewBox="0 0 240 240" role="img" aria-label="Schalenmodell ${sym}"><circle cx="120" cy="120" r="20" fill="#1b2f6b"/><text x="120" y="126" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${sym}</text>`;
+ cf.forEach((m,i)=>{const last=i==cf.length-1,r=R[i],o=fade&&!last?' opacity=".2"':'';
+  s+=`<circle cx="120" cy="120" r="${r}" fill="none" stroke="${last?'#1b2f6b':'#9db6d3'}" stroke-width="${last?4:2}"${o}/>`;
+  for(let j=0;j<m;j++){const a=(-90+360*j/m)*Math.PI/180;s+=`<circle cx="${(120+r*Math.cos(a)).toFixed(1)}" cy="${(120+r*Math.sin(a)).toFixed(1)}" r="6.5" fill="${last?'#1b2f6b':'#8aa0bd'}"${o}/>`}});
+ return s+'</svg>'}
+function why(){
+ let el='N',st=0;
+ const T=['Das Schalenmodell zeigt alle Elektronen eines Atoms. Die Elektronen auf der äußersten Schale heißen Valenzelektronen.','Chemische Reaktionen laufen nur an der äußersten Schale ab. Die inneren Elektronen verändern sich dabei nicht. Deshalb sind nur die Valenzelektronen wichtig.','Darum zeichnen wir in der Lewis-Schreibweise nur die Valenzelektronen, als Punkte und Striche um das Elementsymbol. Das ist schneller und zeigt genau das, was bei Reaktionen zählt.'];
+ const draw=()=>{const e=E(el),cf=CF[el],v=cf[cf.length-1],tot=cf.reduce((a,b)=>a+b),c=[0,0,0,0];seq(e).forEach(z=>c[z]++);
+  main.innerHTML=`<section class="card"><h2>Warum die Lewis-Schreibweise?</h2><div class="row">${Object.keys(CF).map(x=>`<button class="b${x==el?' on':''}" data-e="${x}">${E(x)[1]}</button>`).join('')}</div><p style="margin-top:12px">${T[st]}</p><div class="stage"><div>${shells(el,cf,st>0)}<div class="count">Schalenmodell: ${tot} Elektronen auf ${cf.length} Schalen</div></div><div>${st==2?svg(el,c)+`<div class="count">Lewis-Schreibweise: nur ${v} Valenzelektronen</div>`:'<p class="tip">Hier erscheint gleich die Lewis-Schreibweise.</p>'}</div></div>${st==2?'<div class="cmp"><div class="kc"><b>Schalenmodell</b>alle Elektronen auf allen Schalen</div><div class="kc"><b>Lewis-Schreibweise</b>nur die Valenzelektronen, als Punkte und Striche</div></div>':''}<div class="row">${st<2?`<button class="b pri" id="nx">${st?'Weiter: Lewis-Schreibweise':'Weiter: Nur die äußerste Schale'}</button>`:''}${st?'<button class="b" id="bk">Zurück</button>':''}</div>${st==2?nb(1):''}</section>`;
+  main.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{el=b.dataset.e;draw()});
+  if($('#nx'))$('#nx').onclick=()=>{st++;draw()};if($('#bk'))$('#bk').onclick=()=>{st--;draw()};
+  if(st==2&&!done[1]){done[1]=1;nav()}};
+ draw()}
+
+function rule(){
+ const e=E('Ne'),sq=seq(e);let k=0;
+ const draw=()=>{const c=[0,0,0,0];for(let j=0;j<k;j++)c[sq[j]]++;
+  const tx=k==0?'Drücke auf „Nächstes Elektron“.':k<5?`Elektron ${k}: ein einzelner Punkt ${SIDE[sq[k-1]]}.`:`Elektron ${k}: Das zweite Elektron kommt ${SIDE[sq[k-1]]} dazu. Der Punkt wird zum Strich.`;
+  main.innerHTML=`<section class="card"><h2>Die Regel</h2><div class="stage"><div>${svg('Ne',c,{pop:k?sq[k-1]:-1})}<div class="msg">${tx}</div><div class="row"><button class="b pri" id="nx"${k>=8?' disabled':''}>Nächstes Elektron</button><button class="b" id="rs">Von vorn</button></div></div><div><p><b>Merke:</b></p><p>1. Du darfst in einem beliebigen Feld beginnen. Dann gehst du im oder gegen den Uhrzeigersinn von Feld zu Feld, ohne eines zu überspringen.</p><p>2. Die ersten vier Elektronen sind einzelne Punkte.</p><p>3. Das 5. Elektron kommt in das Feld, in dem du angefangen hast. Aus dem Punkt wird ein Strich. Dann geht es in derselben Richtung weiter.</p><p>4. Ausnahme Helium: Beide Elektronen stehen zusammen als Strich in einem Feld.</p><p class="tip">Hier beginnen wir oben und gehen im Uhrzeigersinn.</p>${k==8?nb(2):''}</div></div></section>`;
+  $('#nx').onclick=()=>{k++;draw()};$('#rs').onclick=()=>{k=0;draw()};
+  if(k==8&&!done[2]){done[2]=1;nav()}};
+ draw()}
+
+function guided(){
+ const G=[['N',1],['S',0]];let j=0;
+ const draw=()=>{const[x,h]=G[j],e=E(x);
+  main.innerHTML=`<section class="card"><h2>Beispiel ${j+1}: ${e[1]}</h2><p>${h?'Lies im Periodensystem ab, wie viele Valenzelektronen '+e[1]+' hat. Das leuchtende Feld und die Pfeile zeigen dir danach den Weg. ':'Jetzt klickst du ohne Hilfe beim Verteilen. '}Beginne oben und gehe im Uhrzeigersinn. Beim 5. Elektron klickst du wieder oben: Der Punkt wird zum Strich.</p><div id="f"></div><div id="nbx"></div></section>`;
+  task($('#f'),e,{mark:1,fixed:1,glow:h,arrow:h},()=>{
+   if(j==0){$('#nbx').innerHTML='<div class="row"><button class="b pri" id="n2">Weiter: Beispiel 2</button></div>';$('#n2').onclick=()=>{j=1;draw()}}
+   else{done[3]=1;nav();$('#nbx').innerHTML=nb(3)}})};
+ draw()}
+
+function prac(){
+ let L=0,i=0;
+ const TI=['Stufe 1: Verteile die Elektronen','Stufe 2: Hauptgruppe selbst ablesen','Stufe 3: Element suchen und darstellen','Stufe 4: Fehler finden','Stufe 5: Rückwärts denken'];
+ const A=[['Li','Mg','B'],['Si','F','He'],['Ar','H']];
+ const F=[['O',[2,2,1,1],1,'Das stimmt: 6 Elektronen, zwei benachbarte Striche und zwei Punkte.'],
+  ['S',[2,1,2,1],0,'Die beiden Striche liegen gegenüber. Das 5. und 6. Elektron kommen aber in benachbarte Felder.'],
+  ['He',[1,1,0,0],0,'Helium erfüllt die Edelgasregel mit 2 Elektronen. Beide stehen zusammen als Strich in einem Feld.'],
+  ['C',[1,1,1,0],0,'Kohlenstoff steht in Hauptgruppe IV und hat 4 Elektronen. Hier fehlt ein Punkt.'],
+  ['Mg',[0,1,1,0],1,'Das stimmt: 2 Elektronen, zwei Punkte in benachbarten Feldern. Du darfst überall beginnen.']];
+ const R=[[0,0,1,0],[1,1,1,2],[1,2,2,1],[0,1,1,0],[2,2,2,2]];
+ const draw=()=>{
+  if(L>4){done[4]=1;nav();main.innerHTML='<section class="card"><h2>Geschafft!</h2><p>Du hast alle Stufen gelöst und kannst die Lewis-Schreibweise für alle Hauptgruppenelemente.</p><button class="b pri" id="ag">Noch einmal üben</button></section>';$('#ag').onclick=()=>{L=0;i=0;draw()};return}
+  const N=L<3?A[L].length:5;
+  main.innerHTML=`<section class="card"><h2>${TI[L]}</h2><div class="sub">Aufgabe ${i+1} von ${N}</div><div id="t"></div><div id="nx" class="row"></div></section>`;
+  const t=$('#t'),nx=()=>{$('#nx').innerHTML='<button class="b pri" id="n">Weiter</button>';$('#n').onclick=()=>{if(++i>=N){i=0;L++}draw()}};
+  if(L<2){const e=E(A[L][i]);t.innerHTML=`<p>Stelle <b>${e[1]}</b> dar.${L?' Suche das Element im Periodensystem.':''}</p>${L==0&&i==0?'<p class="tip">Du darfst in jedem Feld beginnen. Gehe dann im oder gegen den Uhrzeigersinn weiter, ohne ein Feld zu überspringen.</p>':''}<div id="f"></div>`;task($('#f'),e,{mark:L==0},nx)}
+  else if(L==2){const e=E(A[2][i]);let ok=0;t.innerHTML=`<p>Suche <b>${e[1]}</b> im Periodensystem, klicke darauf und stelle es dar.</p><div id="p"></div><div class="msg" id="pm"></div><div id="f"></div>`;
+   pse($('#p'),(s,b)=>{if(ok)return;if(s==e[0]){ok=1;b.classList.add('sel');say($('#pm'),'ok','Das ist '+e[1]+'. Ermittle jetzt die Valenzelektronen.');task($('#f'),e,{pse:false},nx)}else say($('#pm'),'','Das ist '+E(s)[1]+'. Gesucht ist '+e[1]+'.')})}
+  else if(L==3){const[s,c,r,ex]=F[i],e=E(s);t.innerHTML=`<p>Stimmt die Lewis-Schreibweise von <b>${e[1]}</b> (Hauptgruppe ${RO[e[2]-1]})?</p>${svg(s,c)}<div class="row"><button class="b" data-a="1">Das stimmt</button><button class="b" data-a="0">Das stimmt nicht</button></div><div class="msg"></div>`;
+   t.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const m=t.querySelector('.msg');if(+b.dataset.a==r){say(m,'ok',ex);t.querySelectorAll('[data-a]').forEach(x=>x.disabled=1);nx()}else say(m,'','Schau genau hin: Zähle die Elektronen und prüfe die Reihenfolge.')})}
+  else{const c=R[i],sum=c.reduce((a,b)=>a+b);t.innerHTML=`<p>Zu welcher Hauptgruppe gehört dieses Atom?</p>${svg('?',c)}<div class="rg">${RO.map((r,j)=>`<button class="b" data-g="${j+1}">${r}</button>`).join('')}</div><div class="msg"></div>`;
+   t.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const m=t.querySelector('.msg');if(+b.dataset.g==sum){say(m,'ok',`Das sind ${sum} Valenzelektronen: Hauptgruppe ${RO[sum-1]}.`);t.querySelectorAll('[data-g]').forEach(x=>x.disabled=1);nx()}else say(m,'','Zähle die Elektronen: Ein Strich sind 2, ein Punkt ist 1. Die Summe zeigt die Hauptgruppe.')})}
+ };
+ draw()}
+
+function nav(){$('#nav').innerHTML=ST.map((t,i)=>`<button class="b${i==view?' on':''}" data-v="${i}"${i&&!done[i-1]?' disabled':''}>${done[i]?'✓ ':''}${t}</button>`).join('')}
+const go=v=>{view=v;nav();[roman,why,rule,guided,prac][v]();scrollTo(0,0)};
+$('#nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(+b.dataset.v)};
+main.onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)};
+$('#tb').onclick=()=>{const s=$('#sheet');s.hidden=!s.hidden;$('#tb').setAttribute('aria-expanded',!s.hidden);$('#tb').textContent=s.hidden?'Tipps':'Tipps schließen'};
+go(0);
+</script>
+</body>
+</html>
